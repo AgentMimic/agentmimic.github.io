@@ -855,3 +855,6 @@ p{text-wrap:pretty}
   .hero-title{font-size:clamp(22px,3.4vh,34px);margin-top:clamp(8px,1.6vh,18px)}
   .hero-vid{max-width:var(--hero-fit,none);margin-inline:auto}
 }
+@media (min-width:735px){
+  .hero-vid .claim-bar{width:max-content;max-width:calc(100vw - 2*var(--gut));position:relative;left:50%;transform:translateX(-50%);margin:14px 0 0}
+}

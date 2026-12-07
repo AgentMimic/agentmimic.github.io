@@ -544,7 +544,9 @@
     var top=stage.getBoundingClientRect().top+scrollY;
     var cs=getComputedStyle(stage).aspectRatio.split('/');
     var ar=cs.length>1?parseFloat(cs[0])/parseFloat(cs[1]):(2560/1480);
-    var h=Math.max(260,innerHeight-top-12);
+    var bar=fig.querySelector('.claim-bar');
+    var extra=bar?bar.getBoundingClientRect().bottom-stage.getBoundingClientRect().bottom:0;
+    var h=Math.max(260,innerHeight-top-extra-20);
     fig.style.setProperty('--hero-fit',Math.round(h*ar)+'px');
   }
   fit(); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
