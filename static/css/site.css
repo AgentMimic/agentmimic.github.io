@@ -858,3 +858,8 @@ p{text-wrap:pretty}
 @media (min-width:735px){
   .hero-vid .claim-bar{width:max-content;max-width:calc(100vw - 2*var(--gut));position:relative;left:50%;transform:translateX(-50%);margin:14px 0 0}
 }
+/* tighter page: less white space between sections */
+:root{--sec:56px}
+@media (min-width:735px){ :root{--sec:80px} }
+@media (min-width:1069px){ :root{--sec:96px} }
+.hero{padding-bottom:48px}
