@@ -865,3 +865,9 @@ p{text-wrap:pretty}
 .hero{padding-bottom:48px}
 .hero .hero-title{max-width:34ch}
 @media (min-width:735px){ .vgrid.rw8{grid-template-columns:repeat(4,1fr)} }
+/* trim the empty white band above the robots (13% of the clip height) so the hero reads centred */
+.hero-stage{aspect-ratio:2560/1288}
+.hero-stage video{object-fit:cover;object-position:50% 100%}
+.hero .hero-vid{margin-top:clamp(12px,2vh,24px)}
+.ov-key{margin:0 0 14px}
+.ov-key{margin:18px 0 8px}
