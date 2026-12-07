@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AgentMimic</title>
+  <meta name="description" content="AgentMimic transfers a pretrained humanoid tracking policy to a new humanoid by directly editing its weights with no gradient-based training.">
+  <meta name="robots" content="noindex">  <!-- remove after review if the page should be indexed -->
+  <meta property="og:title" content="AgentMimic: Cross-Embodiment for Humanoid Whole-Body Control with Agentic Weight Editing">
+  <meta property="og:description" content="A closed loop of agents edits the weights of a pretrained whole-body tracking policy for a new humanoid.">
+  <meta property="og:image" content="static/images/hero/hero_og.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e9c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="static/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Page">
+  <a class="nav-title" href="#top">AgentMimic</a>
+  <!-- Placeholder link until the paper is public. -->
+  <div class="nav-btns">
+    <a class="pill solid" href="#" data-placeholder>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8h5M6 10.5h5"/></svg>Paper</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<header id="top" class="hero">
+  <div class="wrap-mid">
+    <h1 class="hero-name">AgentMimic</h1>
+    <p class="hero-title">Cross-Embodiment for Whole-Body Controllers.</p>
+    <div class="claim-bar">
+      <div class="claim-stats">
+        <p><b>0</b><span>GPU hours of gradient-based training</span></p>
+        <p title="190 tuning clips against the 129,514 BONES-SEED training motions SuperMimic uses"><b>0.0015&times;</b><span>the data compared to SuperMimic</span></p>
+      </div>
+      <a class="pill solid lg" href="#method">How it works</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- HERO:START (written by tools/hero/hero_page.py; edit hero.json and rerun it) -->
+    <!-- Hero videos: one clip per motion, the robots side by side in simulation (tools/hero/, videos/hero_notes.md). Each clip shows one
+         run per robot, the robots' own simulated states, never the reference. -->
+    <figure class="hero-vid" data-hero style="--hero-ar:2560/1480">
+      <div class="hero-stage">
+        <video autoplay muted loop playsinline preload="auto" width="2560" height="1480"
+               poster="static/images/hero/hero_sidekick_poster.webp"
+               aria-label="Side kick in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side">
+          <source src="videos/hero_sidekick_1920.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-labels" aria-hidden="true">
+        <span style="left:19.9%"><span class="long">Unitree </span>G1</span>
+        <span style="left:50.0%"><span class="long">Unitree </span>H2</span>
+        <span style="left:80.1%"><span class="long">Unitree </span>R1</span>
+      </div>
+      <p class="hero-note" hidden></p>
+      <div class="hero-pick">
+        <div class="hero-chips" role="tablist" aria-label="Motion">
+        <span class="hero-gname" aria-hidden="true">Kicks, spins and jumps</span>
+        <button type="button" role="tab" aria-selected="true" data-motion="sidekick"
+                data-webm="videos/hero_sidekick_1920.mp4" data-mp4="videos/hero_sidekick_1920.mp4" data-mp4s="videos/hero_sidekick_1920.mp4"
+                data-poster="static/images/hero/hero_sidekick_poster.webp" data-robots="g1,h2,r1" data-slots="0.1992,0.5000,0.8008"
+                data-label="Side kick in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side" data-note="">Side kick</button>
+        <button type="button" role="tab" aria-selected="false" data-motion="spin"
+                data-webm="videos/hero_spin_1920.mp4" data-mp4="videos/hero_spin_1920.mp4" data-mp4s="videos/hero_spin_1920.mp4"
+                data-poster="static/images/hero/hero_spin_poster.webp" data-robots="g1,h2,r1" data-slots="0.1992,0.5000,0.8008"
+                data-label="Spinning turn in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side" data-note="">Spinning turn</button>
+        <button type="button" role="tab" aria-selected="false" data-motion="highkick"
+                data-webm="videos/hero_highkick_1920.mp4" data-mp4="videos/hero_highkick_1920.mp4" data-mp4s="videos/hero_highkick_1920.mp4"
+                data-poster="static/images/hero/hero_highkick_poster.webp" data-robots="g1,h2,r1" data-slots="0.1992,0.5000,0.8008"
+                data-label="High kick in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side" data-note="">High kick</button>
+        <button type="button" role="tab" aria-selected="false" data-motion="wushu"
+                data-webm="videos/hero_wushu_1920.mp4" data-mp4="videos/hero_wushu_1920.mp4" data-mp4s="videos/hero_wushu_1920.mp4"
+                data-poster="static/images/hero/hero_wushu_poster.webp" data-robots="g1,h2,r1" data-slots="0.1992,0.5000,0.8008"
+                data-label="Wushu kicks in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side" data-note="">Wushu kicks</button>
+        <button type="button" role="tab" aria-selected="false" data-motion="yokogeri"
+                data-webm="videos/hero_yokogeri_1920.mp4" data-mp4="videos/hero_yokogeri_1920.mp4" data-mp4s="videos/hero_yokogeri_1920.mp4"
+                data-poster="static/images/hero/hero_yokogeri_poster.webp" data-robots="g1,h2,r1" data-slots="0.1992,0.5000,0.8008"
+                data-label="Yoko-geri in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side" data-note="">Yoko-geri</button>
+        <span class="hero-group" aria-hidden="true"></span>
+        <span class="hero-gname" aria-hidden="true">Martial arts</span>
+        <button type="button" role="tab" aria-selected="false" data-motion="fight"
+                data-webm="videos/hero_fight_1920.mp4" data-mp4="videos/hero_fight_1920.mp4" data-mp4s="videos/hero_fight_1920.mp4"
+                data-poster="static/images/hero/hero_fight_poster.webp" data-robots="g1,h2,r1" data-slots="0.1992,0.5000,0.8008"
+                data-label="Fight combo in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side" data-note="">Fight combo</button>
+        <button type="button" role="tab" aria-selected="false" data-motion="kata"
+                data-webm="videos/hero_kata_1920.mp4" data-mp4="videos/hero_kata_1920.mp4" data-mp4s="videos/hero_kata_1920.mp4"
+                data-poster="static/images/hero/hero_kata_poster.webp" data-robots="g1,h2,r1" data-slots="0.1992,0.5000,0.8008"
+                data-label="Karate kata in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side" data-note="">Karate kata</button>
+        <span class="hero-group" aria-hidden="true"></span>
+        <span class="hero-gname" aria-hidden="true">Dance</span>
+        <button type="button" role="tab" aria-selected="false" data-motion="salsa"
+                data-webm="videos/hero_salsa_1920.mp4" data-mp4="videos/hero_salsa_1920.mp4" data-mp4s="videos/hero_salsa_1920.mp4"
+                data-poster="static/images/hero/hero_salsa_poster.webp" data-robots="g1,h2,r1" data-slots="0.1992,0.5000,0.8008"
+                data-label="Salsa in simulation on the Unitree G1, the Unitree H2 and the Unitree R1, side by side" data-note="">Salsa</button>
+        </div>
+        <label class="hero-select"><span class="sr">Motion</span>
+          <select>
+          <optgroup label="Kicks, spins and jumps">
+            <option value="sidekick" selected>Side kick</option>
+            <option value="spin">Spinning turn</option>
+            <option value="highkick">High kick</option>
+            <option value="wushu">Wushu kicks</option>
+            <option value="yokogeri">Yoko-geri</option>
+          </optgroup>
+          <optgroup label="Martial arts">
+            <option value="fight">Fight combo</option>
+            <option value="kata">Karate kata</option>
+          </optgroup>
+          <optgroup label="Dance">
+            <option value="salsa">Salsa</option>
+          </optgroup>
+          </select>
+        </label>
+      </div>
+      <figcaption><b>One Motion on Every Robot.</b> Unitree G1 (source) · Unitree H2 · Unitree R1, one policy per robot. The same
+        reference motion is tracked in simulation. SONIC was trained on the G1 and is used unchanged there. On the H2 and the R1 its
+        weights were edited without any training. Each clip shows one run per robot in real time.</figcaption>
+    </figure>
+    <!-- HERO:END -->
+    <div class="hero-authors">
+    <p class="authors"><a href="https://jasoonchen.com/" target="_blank" rel="noopener">Jason Chen</a><sup>*</sup>, <a href="https://toannguyen1904.github.io/" target="_blank" rel="noopener">Toan Nguyen</a><sup>*</sup>, <a href="https://yuewang.xyz/" target="_blank" rel="noopener">Yue Wang</a><sup>&dagger;</sup>, <a href="https://danielseita.github.io/" target="_blank" rel="noopener">Daniel Seita</a><sup>&dagger;</sup></p>
+    <p class="affil">University of Southern California</p>
+    <p class="affil-note"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>&dagger;</sup>Equal advising</p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HIGHLIGHTS ================= -->
+<section id="highlights" class="sec band hl" aria-label="Highlights" data-hl>
+  <div class="wrap hl-headrow">
+    <h2 class="hl-head">Get the highlights.</h2>
+  </div>
+  <div class="hl-track" data-hl-track>
+    <article class="hl-slide" aria-label="1 of 3">
+      <h3><span class="hl-big">Zero GPU hours.</span><br>The policy is edited, not trained.</h3>
+      <div class="hl-frame"><video muted playsinline preload="metadata" width="1280" height="640"
+        poster="static/images/hero/compute_zero_poster.jpg" src="videos/compute_zero/compute_zero_1280.mp4"
+        aria-label="Line drawing: a wall of 128 GPU cards switches off card by card until none is left"></video></div>
+    </article>
+    <article class="hl-slide" aria-label="2 of 3">
+      <h3><span class="hl-big">Scales to different embodiments.</span></h3>
+      <div class="hl-frame"><video muted playsinline preload="metadata" width="1600" height="678"
+        poster="static/images/hero/kata4_poster.jpg" src="videos/four_robots/t1_kata_web.mp4"
+        aria-label="The Unitree G1, Unitree H2, Unitree R1 and Booster T1 performing the same karate kata side by side"></video></div>
+      <div class="hl-robots" aria-hidden="true">
+        <span style="left:13%">Unitree G1</span><span style="left:37%">Unitree H2</span><span style="left:61.5%">Unitree R1</span><span style="left:86%">Booster T1</span>
+      </div>
+    </article>
+    <article class="hl-slide" aria-label="3 of 3">
+      <h3><span class="hl-big">Uses less data.</span></h3>
+      <div class="hl-frame"><video muted playsinline preload="metadata" width="1280" height="640"
+        poster="static/images/hero/data190_poster.jpg" src="videos/data_190/data_190_1280.mp4"
+        aria-label="Line drawing: a huge wall of motion-clip cards drains away until a small block of 190 clips is left"></video></div>
+    </article>
+  </div>
+  <div class="hl-pager-row">
+    <div class="hl-pager" role="group" aria-label="Choose a highlight">
+      <button type="button" class="hl-dot" aria-label="Highlight 1" data-hl-dot="0"><i></i></button>
+      <button type="button" class="hl-dot" aria-label="Highlight 2" data-hl-dot="1"><i></i></button>
+      <button type="button" class="hl-dot" aria-label="Highlight 3" data-hl-dot="2"><i></i></button>
+    </div>
+    <button type="button" class="hl-play" aria-label="Pause highlights" data-hl-play><svg viewBox="0 0 18 18" aria-hidden="true"><path data-hl-icon d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg></button>
+  </div>
+</section>
+
+<!-- ================= OVERVIEW: the method as one 3D clip ================= -->
+<section id="overview" class="sec ov">
+  <div class="wrap-copy head">
+    <h2 class="hx">How SONIC Changes</h2>
+  </div>
+  <div class="wrap">
+    <div class="ov-frame">
+      <video muted loop playsinline preload="metadata" width="1600" height="800" poster="static/images/hero/method3d_v5_poster.jpg"
+        src="videos/method_3d/method_3d_v5_web.mp4"
+        aria-label="3D animation of the method: agents pick layers of the pretrained policy, test them, write new weights and add layers, and repeat until the edited policy controls the Unitree H2 the way the original controlled the Unitree G1"></video>
+    </div>
+    <ul class="ov-key" aria-label="Colour key">
+      <li><i class="k-orig"></i>Original layer</li>
+      <li><i class="k-chg"></i>Weights changed</li>
+      <li><i class="k-add"></i>Layer added</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= LOOP: four agents, one log ================= -->
+<section id="method" class="lp" aria-label="How it works">
+  <div class="lp-card">
+    <div class="story-head lp-head">
+      <h2 class="hx">How it works.</h2>
+    </div>
+
+    <ul class="lp-flow">
+      <li class="lp-node">
+        <h3>Network agent</h3>
+        <p>Picks which layers to edit.</p>
+      </li>
+      <li class="lp-node">
+        <h3>Study agent</h3>
+        <p>Tests what those layers do.</p>
+      </li>
+      <li class="lp-node">
+        <h3>Edit agent</h3>
+        <p>Writes new weights. No training.</p>
+      </li>
+      <li class="lp-node">
+        <h3>Sim-to-real agent</h3>
+        <p>Tests under random physics and delay.</p>
+      </li>
+    </ul>
+    <div class="lp-back" aria-hidden="true"><span>Failures start the next round</span></div>
+
+    <div class="lp-log">
+      <h3>Shared log</h3>
+      <p>All agents share one log of what they tested.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE: baselines against ours on the H2 (interactive) ================= -->
+<section id="compare" class="sec band cmp" aria-label="Compare with baselines" data-cmp>
+  <div class="wrap-copy head">
+    <h2 class="hx">Compare Baselines.</h2>
+  </div>
+  <div class="wrap-mid">
+    <div class="cmp-controls">
+      <div class="seg" role="tablist" aria-label="Baseline">
+        <button type="button" role="tab" aria-selected="true" data-cmp-base="direct">Direct transfer</button>
+        <button type="button" role="tab" aria-selected="false" data-cmp-base="trace">TRACE</button>
+        <button type="button" role="tab" aria-selected="false" data-cmp-base="supermimic">SuperMimic</button>
+      </div>
+      <div class="cmp-motions" data-cmp-motions></div>
+    </div>
+    <figure class="cmp-stage">
+      <div class="cmp-video">
+        <video muted loop playsinline preload="metadata" width="1600" height="972" data-cmp-video></video>
+        <div class="cmp-tag left"><span class="cmp-name" data-cmp-left>Direct transfer</span></div>
+        <div class="cmp-tag right"><span class="cmp-name">AgentMimic <em>(ours)</em></span></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= CLOSER LOOK: real world, then simulation ================= -->
+<section id="closer" class="look">
+  <div class="look-band">
+    <div class="wrap"><h2 class="hl-head">Take a closer look.</h2></div>
+  </div>
+  <div class="look-panel">
+
+  <div id="real-world" class="look-part">
+    <div class="wrap-copy story-head">
+      <p class="eyebrow">Real World</p>
+      <h2 class="hx sm">On the real Unitree H2.</h2>
+      <p class="lede">The approach is validated in <span class="nw">real-world</span> experiments on the H2.</p>
+    </div>
+
+    <!-- Each card plays videos/realworld_<name>.mp4 once the file exists (muted, looped, autoplays in view).
+         Until then the poster frame and a "Video slot" label are shown. -->
+    <!-- 7 cards: a row of 3 (most dynamic) over a row of 4, see .vgrid.rw7 in site.css -->
+    <div class="wrap vgrid rw7">
+      <figure class="vcard" data-video>
+        <video muted loop playsinline preload="metadata" poster="static/images/realworld/high_kick.webp" aria-label="High kicks on the real Unitree H2">
+          <source src="videos/realworld_high_kick.mp4" type="video/mp4">
+        </video>
+        <span class="vplay" aria-hidden="true"></span>
+        <span class="vslot"><span>Video slot</span><code>videos/realworld_high_kick.mp4</code></span>
+        <figcaption>High kicks</figcaption>
+      </figure>
+      <figure class="vcard" data-video>
+        <video muted loop playsinline preload="metadata" poster="static/images/realworld/hops.webp" aria-label="Hops on the real Unitree H2">
+          <source src="videos/realworld_hops.mp4" type="video/mp4">
+        </video>
+        <span class="vplay" aria-hidden="true"></span>
+        <span class="vslot"><span>Video slot</span><code>videos/realworld_hops.mp4</code></span>
+        <figcaption>Hops</figcaption>
+      </figure>
+      <figure class="vcard" data-video>
+        <video muted loop playsinline preload="metadata" poster="static/images/realworld/freestyle_dance.webp" aria-label="Freestyle dance on the real Unitree H2">
+          <source src="videos/realworld_freestyle_dance.mp4" type="video/mp4">
+        </video>
+        <span class="vplay" aria-hidden="true"></span>
+        <span class="vslot"><span>Video slot</span><code>videos/realworld_freestyle_dance.mp4</code></span>
+        <figcaption>Freestyle dance</figcaption>
+      </figure>
+      <figure class="vcard" data-video>
+        <video muted loop playsinline preload="metadata" poster="static/images/realworld/lunges.webp" aria-label="Lunges on the real Unitree H2">
+          <source src="videos/realworld_lunges.mp4" type="video/mp4">
+        </video>
+        <span class="vplay" aria-hidden="true"></span>
+        <span class="vslot"><span>Video slot</span><code>videos/realworld_lunges.mp4</code></span>
+        <figcaption>Lunges</figcaption>
+      </figure>
+      <figure class="vcard" data-video>
+        <video muted loop playsinline preload="metadata" poster="static/images/realworld/dance_3.webp" aria-label="Dancing on the real Unitree H2">
+          <source src="videos/realworld_dancing.mp4" type="video/mp4">
+        </video>
+        <span class="vplay" aria-hidden="true"></span>
+        <span class="vslot"><span>Video slot</span><code>videos/realworld_dancing.mp4</code></span>
+        <figcaption>Dancing</figcaption>
+      </figure>
+      <figure class="vcard" data-video>
+        <video muted loop playsinline preload="metadata" poster="static/images/realworld/leg_2.webp" aria-label="Single-leg balance on the real Unitree H2">
+          <source src="videos/realworld_single_leg_balance.mp4" type="video/mp4">
+        </video>
+        <span class="vplay" aria-hidden="true"></span>
+        <span class="vslot"><span>Video slot</span><code>videos/realworld_single_leg_balance.mp4</code></span>
+        <figcaption>Single-leg balance</figcaption>
+      </figure>
+      <figure class="vcard" data-video>
+        <video muted loop playsinline preload="metadata" poster="static/images/realworld/squat_4.webp" aria-label="Deep squat on the real Unitree H2">
+          <source src="videos/realworld_deep_squat.mp4" type="video/mp4">
+        </video>
+        <span class="vplay" aria-hidden="true"></span>
+        <span class="vslot"><span>Video slot</span><code>videos/realworld_deep_squat.mp4</code></span>
+        <figcaption>Deep squat</figcaption>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= WHY IT WORKS: stat cards with charts, after the SuperMimic page ================= -->
+<section id="why" class="sec why2" aria-label="Why it works">
+  <div class="wrap"><h2 class="hl-head">Why it works.</h2></div>
+  <div class="why-track" data-why-track>
+    <article class="why-card">
+      <h3>A few motions are enough</h3>
+      <p class="why-big">190</p>
+      <p class="why-lead"><b>tuning clips give the same return as 100,000 clips.</b></p>
+      <figure class="ch-card bare" data-chart="motions"><div class="ch-plot" tabindex="0" role="img" aria-label="Normalized return on the H2 stays between 0.76 and 0.80 from 50 to 100,000 tuning clips; 190 clips give 0.79."></div></figure>
+    </article>
+    <article class="why-card">
+      <h3>Agents improve the policy fast</h3>
+      <p class="why-big">0.18&thinsp;&rarr;&thinsp;0.77</p>
+      <p class="why-lead"><b>after 216M agent tokens.</b></p>
+      <figure class="ch-card bare" data-chart="tokens"><div class="ch-plot" tabindex="0" role="img" aria-label="Normalized return on the H2 rises from 0.18 at the start to 0.77 after 216 million agent tokens and reaches 0.80 at 1,549 million."></div></figure>
+    </article>
+    <article class="why-card">
+      <h3>Most of the network stays the same</h3>
+      <p class="why-big">7.09%</p>
+      <p class="why-lead"><b>of the original weights change.</b></p>
+      <figure class="ch-card bare frac" aria-label="Bar: 7.09 percent of the original weights changed, 92.91 percent unchanged">
+        <p class="ax-t">Original weights</p>
+        <div class="frac-bar"><span class="frac-chg" style="width:7.09%"></span></div>
+        <div class="frac-key"><span><i class="k-chg"></i>Changed &nbsp;7.09%</span><span><i class="k-orig"></i>Unchanged &nbsp;92.91%</span></div>
+      </figure>
+    </article>
+  </div>
+  <div class="wrap why-nav">
+    <button class="round" type="button" data-why-prev aria-label="Previous card"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="round" type="button" data-why-next aria-label="Next card"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+</section>
+
+<!-- ================= PAPER (bottom paper card, layout after the SuperMimic page) ================= -->
+<section id="bibtex" class="sec paper">
+  <div class="wrap-copy">
+    <h2 class="paper-title">AgentMimic: Cross-Embodiment for Humanoid Whole-Body Control with Agentic Weight Editing</h2>
+    <ul class="paper-authors">
+      <li><a href="https://jasoonchen.com/" target="_blank" rel="noopener">Jason Chen</a><sup>*</sup></li>
+      <li><a href="https://toannguyen1904.github.io/" target="_blank" rel="noopener">Toan Nguyen</a><sup>*</sup></li>
+      <li><a href="https://yuewang.xyz/" target="_blank" rel="noopener">Yue Wang</a><sup>&dagger;</sup></li>
+      <li><a href="https://danielseita.github.io/" target="_blank" rel="noopener">Daniel Seita</a><sup>&dagger;</sup></li>
+    </ul>
+    <p class="paper-affil">University of Southern California</p>
+    <p class="paper-eq"><sup>*</sup>Equal contribution · <sup>&dagger;</sup>Equal advising</p>
+    <div class="paper-links">
+      <a class="pill solid lg" href="#" data-placeholder>Paper</a>
+      <a class="pill lg" href="#" data-placeholder>Code</a>
+      <a class="pill lg" href="#" data-placeholder>arXiv</a>
+    </div>
+    <div class="bib">
+      <div class="bib-head">
+        <span>BibTeX</span>
+        <button class="pill copy" type="button" data-copy="#bibtex-text">Copy</button>
+      </div>
+<pre id="bibtex-text"></pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap-mid">
+    <p>Layout and type ideas from the SuperMimic project page. All code, text and media on this page are our own.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <button class="pill close" type="button" data-close>Close</button>
+  <div class="lb-inner"><img alt=""></div>
+</dialog>
+
+<script src="static/js/site.js" defer></script>
+</body>
+</html>
