@@ -848,3 +848,10 @@ p{text-wrap:pretty}
 /* stats bar sits under the title so it is visible on first load */
 .hero .claim-bar{margin-top:22px}
 @media (min-width:735px){ .hero .hero-vid{margin-top:28px} }
+/* first screen: header and hero clip scale with the desktop's height */
+@media (min-width:735px){
+  .hero{padding-top:clamp(84px,11vh,150px)}
+  .hero-name{font-size:clamp(56px,10.5vh,112px)}
+  .hero-title{font-size:clamp(22px,3.4vh,34px);margin-top:clamp(8px,1.6vh,18px)}
+  .hero-vid{max-width:var(--hero-fit,none);margin-inline:auto}
+}

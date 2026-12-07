@@ -533,3 +533,19 @@
     if (nx) nx.addEventListener("click", function () { step(1); });
   }
 })();
+
+/* Fit the hero clip into the first screen on desktops: its width follows the height left under the header. */
+(function(){
+  var fig=document.querySelector('.hero-vid'); if(!fig) return;
+  var stage=fig.querySelector('.hero-stage');
+  function fit(){
+    if(innerWidth<735){ fig.style.removeProperty('--hero-fit'); return; }
+    fig.style.removeProperty('--hero-fit');
+    var top=stage.getBoundingClientRect().top+scrollY;
+    var cs=getComputedStyle(stage).aspectRatio.split('/');
+    var ar=cs.length>1?parseFloat(cs[0])/parseFloat(cs[1]):(2560/1480);
+    var h=Math.max(260,innerHeight-top-12);
+    fig.style.setProperty('--hero-fit',Math.round(h*ar)+'px');
+  }
+  fit(); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
