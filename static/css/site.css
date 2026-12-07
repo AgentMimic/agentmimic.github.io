@@ -863,3 +863,5 @@ p{text-wrap:pretty}
 @media (min-width:735px){ :root{--sec:80px} }
 @media (min-width:1069px){ :root{--sec:96px} }
 .hero{padding-bottom:48px}
+.hero .hero-title{max-width:34ch}
+@media (min-width:735px){ .vgrid.rw8{grid-template-columns:repeat(4,1fr)} }

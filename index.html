@@ -6,7 +6,7 @@
   <title>AgentMimic</title>
   <meta name="description" content="AgentMimic transfers a pretrained humanoid tracking policy to a new humanoid by directly editing its weights with no gradient-based training.">
   <meta name="robots" content="noindex">  <!-- remove after review if the page should be indexed -->
-  <meta property="og:title" content="AgentMimic: Cross-Embodiment for Humanoid Whole-Body Control with Agentic Weight Editing">
+  <meta property="og:title" content="AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing">
   <meta property="og:description" content="A closed loop of agents edits the weights of a pretrained whole-body tracking policy for a new humanoid.">
   <meta property="og:image" content="static/images/hero/hero_og.webp">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e9c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
@@ -34,7 +34,7 @@
 <header id="top" class="hero">
   <div class="wrap-mid">
     <h1 class="hero-name">AgentMimic</h1>
-    <p class="hero-title">Cross-Embodiment for Whole-Body Controllers</p>
+    <p class="hero-title">Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing</p>
     <div class="hero-authors">
     <p class="authors"><a href="https://jasoonchen.com/" target="_blank" rel="noopener">Jason Chen</a><sup>*</sup>, <a href="https://toannguyen1904.github.io/" target="_blank" rel="noopener">Toan Nguyen</a><sup>*</sup>, <a href="https://yuewang.xyz/" target="_blank" rel="noopener">Yue Wang</a><sup>&dagger;</sup>, <a href="https://danielseita.github.io/" target="_blank" rel="noopener">Daniel Seita</a><sup>&dagger;</sup></p>
     <p class="affil">University of Southern California</p>
@@ -264,8 +264,8 @@
 
     <!-- Each card plays videos/realworld_<name>.mp4 once the file exists (muted, looped, autoplays in view).
          Until then the poster frame and a "Video slot" label are shown. -->
-    <!-- 7 cards: a row of 3 (most dynamic) over a row of 4, see .vgrid.rw7 in site.css -->
-    <div class="wrap vgrid rw7">
+    <!-- 8 cards: two rows of 4 (most dynamic first), see .vgrid.rw8 in site.css -->
+    <div class="wrap vgrid rw8">
       <figure class="vcard" data-video>
         <video muted loop playsinline preload="metadata" poster="static/images/realworld/high_kick.webp" aria-label="High kicks on the real Unitree H2">
           <source src="videos/realworld_high_kick.mp4" type="video/mp4">
@@ -289,6 +289,14 @@
         <span class="vplay" aria-hidden="true"></span>
         <span class="vslot"><span>Video slot</span><code>videos/realworld_freestyle_dance.mp4</code></span>
         <figcaption>Freestyle dance</figcaption>
+      </figure>
+      <figure class="vcard" data-video>
+        <video muted loop playsinline preload="metadata" poster="static/images/realworld/arm_dance.webp" aria-label="Arm dance on the real Unitree H2">
+          <source src="videos/realworld_arm_dance.mp4" type="video/mp4">
+        </video>
+        <span class="vplay" aria-hidden="true"></span>
+        <span class="vslot"><span>Video slot</span><code>videos/realworld_arm_dance.mp4</code></span>
+        <figcaption>Arm dance</figcaption>
       </figure>
       <figure class="vcard" data-video>
         <video muted loop playsinline preload="metadata" poster="static/images/realworld/lunges.webp" aria-label="Lunges on the real Unitree H2">
@@ -363,7 +371,7 @@
 <!-- ================= PAPER (bottom paper card, layout after the SuperMimic page) ================= -->
 <section id="bibtex" class="sec paper">
   <div class="wrap-copy">
-    <h2 class="paper-title">AgentMimic: Cross-Embodiment for Humanoid Whole-Body Control with Agentic Weight Editing</h2>
+    <h2 class="paper-title">AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing</h2>
     <ul class="paper-authors">
       <li><a href="https://jasoonchen.com/" target="_blank" rel="noopener">Jason Chen</a><sup>*</sup></li>
       <li><a href="https://toannguyen1904.github.io/" target="_blank" rel="noopener">Toan Nguyen</a><sup>*</sup></li>
