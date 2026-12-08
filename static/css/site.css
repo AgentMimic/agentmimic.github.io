@@ -859,9 +859,9 @@ p{text-wrap:pretty}
   .hero-vid .claim-bar{width:max-content;max-width:calc(100vw - 2*var(--gut));position:relative;left:50%;transform:translateX(-50%);margin:14px 0 0}
 }
 /* tighter page: less white space between sections */
-:root{--sec:56px}
-@media (min-width:735px){ :root{--sec:80px} }
-@media (min-width:1069px){ :root{--sec:96px} }
+:root{--sec:40px}
+@media (min-width:735px){ :root{--sec:56px} }
+@media (min-width:1069px){ :root{--sec:68px} }
 .hero{padding-bottom:48px}
 .hero .hero-title{max-width:34ch}
 @media (min-width:735px){ .vgrid.rw8{grid-template-columns:repeat(4,1fr)} }
@@ -905,5 +905,5 @@ p{text-wrap:pretty}
 .four-robots span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap;font:500 12px/1.2 var(--text);color:var(--ink2)}
 @media (min-width:735px){ .four-robots{height:52px} .four-robots span{font-size:16px;top:8px} }
 /* Four Robots: own breathing room below the real-world cards */
-#four-robots{margin-top:96px}
-@media (min-width:735px){ #four-robots{margin-top:168px} }
+#four-robots{margin-top:calc(var(--sec) + 24px)}
+@media (min-width:735px){ #four-robots{margin-top:calc(var(--sec) + 40px)} }
