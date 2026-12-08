@@ -551,3 +551,16 @@
   }
   fit(); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 })();
+/* Four robots, one motion: the tabs swap the clip; the clip plays only while it is on screen */
+(function(){
+  var root=document.querySelector('[data-four]'); if(!root) return;
+  var v=root.querySelector('[data-four-video]'), tabs=root.querySelectorAll('[data-four-src]'), seen=false;
+  function play(){ if(seen){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+  tabs.forEach(function(b){ b.addEventListener('click',function(){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t===b?'true':'false'); });
+    v.poster=b.getAttribute('data-four-poster'); v.src=b.getAttribute('data-four-src'); v.load(); play();
+  }); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ seen=e.isIntersecting; if(seen) play(); else v.pause(); }); },{threshold:.35}).observe(v);
+  } else { seen=true; play(); }
+})();

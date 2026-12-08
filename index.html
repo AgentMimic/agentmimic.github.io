@@ -16,7 +16,10 @@
   <meta property="og:title" content="AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing">
   <meta property="og:description" content="A closed loop of agents edits the weights of a pretrained whole-body tracking policy for a new humanoid.">
   <meta property="og:image" content="static/images/hero/hero_og.webp">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4e9c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="static/images/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="static/images/favicon/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="static/images/favicon/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="static/images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -175,6 +178,39 @@
       <button type="button" class="hl-dot" aria-label="Highlight 3" data-hl-dot="2"><i></i></button>
     </div>
     <button type="button" class="hl-play" aria-label="Pause highlights" data-hl-play><svg viewBox="0 0 18 18" aria-hidden="true"><path data-hl-icon d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg></button>
+  </div>
+</section>
+
+<!-- ================= WHY EDIT: train vs adapt vs edit ================= -->
+<section id="why-edit" class="sec we" aria-label="Why edit a pretrained policy">
+  <div class="wrap-copy head">
+    <h2 class="hx">Why Edit a Pretrained Policy</h2>
+  </div>
+  <div class="wrap-mid we-grid">
+    <article class="we-card">
+      <h3>Train on many robots</h3>
+      <ul class="we-list">
+        <li class="no">Retrain for every new robot</li>
+        <li class="no">Loses the knowledge of existing pretrained controllers</li>
+        <li class="no">Needs GPU training</li>
+      </ul>
+    </article>
+    <article class="we-card">
+      <h3>Adapt with training</h3>
+      <ul class="we-list">
+        <li class="yes">Keeps pretrained skills</li>
+        <li class="no">Needs GPU training</li>
+        <li class="no">Unclear why the changes work</li>
+      </ul>
+    </article>
+    <article class="we-card ours">
+      <h3>Edit the weights <span>(ours)</span></h3>
+      <ul class="we-list">
+        <li class="yes">Keeps pretrained skills</li>
+        <li class="yes">No training</li>
+        <li class="yes">Every edit is explained and tested</li>
+      </ul>
+    </article>
   </div>
 </section>
 
@@ -338,6 +374,25 @@
       </figure>
     </div>
 
+
+  <div id="four-robots" class="look-part" data-four>
+    <div class="wrap-copy story-head">
+      <h2 class="hx sm">Four Robots, One Motion</h2>
+      <p class="lede">The G1 runs the original SONIC. The H2, R1 and Booster T1 run the versions edited by AgentMimic.</p>
+    </div>
+    <div class="wrap-mid">
+      <div class="seg four-pick" role="tablist" aria-label="Motion">
+        <button type="button" role="tab" aria-selected="true" data-four-src="videos/four_robots/t1_fight_web.mp4" data-four-poster="static/images/four/t1_fight.jpg">Fight combo</button>
+        <button type="button" role="tab" aria-selected="false" data-four-src="videos/four_robots/t1_jete_web.mp4" data-four-poster="static/images/four/t1_jete.jpg">Arabesque and jeté</button>
+        <button type="button" role="tab" aria-selected="false" data-four-src="videos/four_robots/t1_kata_web.mp4" data-four-poster="static/images/four/t1_kata.jpg">Karate kata</button>
+        <button type="button" role="tab" aria-selected="false" data-four-src="videos/four_robots/t1_salsa_web.mp4" data-four-poster="static/images/four/t1_salsa.jpg">Salsa</button>
+      </div>
+      <figure class="four-stage">
+        <video muted loop playsinline preload="metadata" width="1600" height="738" poster="static/images/four/t1_fight.jpg" src="videos/four_robots/t1_fight_web.mp4" data-four-video
+          aria-label="The Unitree G1, Unitree H2, Unitree R1 and Booster T1 performing the same motion side by side"></video>
+        <div class="four-robots" aria-hidden="true"><span style="left:14%">Unitree G1</span><span style="left:38%">Unitree H2</span><span style="left:62%">Unitree R1</span><span style="left:86%">Booster T1</span></div>
+      </figure>
+    </div>
   </div>
 </section>
 
